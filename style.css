@@ -1,0 +1,56 @@
+:root {
+  --bg: #f1eff7; --ink: #231f3a; --muted: #6b678a;
+  --card: #ffffff; --line: #dcd8ec;
+  --accent: #e8445f; --accent-ink: #ffffff; --ok: #1c8a7a;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17142a; --ink: #ece9fb; --muted: #9b97bd; --card: #221e3d; --line: #38335c; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Trebuchet MS", "Segoe UI", sans-serif; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font: italic 700 2rem Georgia, serif; color: var(--accent); }
+nav { display: flex; gap: 6px; }
+.tab { background: none; border: 0; padding: 8px 14px; border-radius: 20px; color: var(--ink); font: inherit; cursor: pointer; }
+.tab.active { background: var(--ink); color: var(--bg); }
+.tab span { background: var(--accent); color: #fff; border-radius: 10px; padding: 0 7px; font-size: .8rem; margin-left: 4px; }
+main { max-width: 1000px; margin: 0 auto; padding: 24px; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; align-items: center; }
+input, select, textarea { font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+.filters label input { width: 70px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.avatar { height: 130px; display: grid; place-items: center; font: italic 700 3.4rem Georgia, serif; color: #fff; }
+.info { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.info h3 { margin: 0; font-size: 1.15rem; }
+.meta { color: var(--muted); font-size: .9rem; }
+.bio { margin: 6px 0 12px; flex: 1; }
+.like { border: 2px solid var(--accent); background: none; color: var(--accent); padding: 8px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+.like.on { background: var(--accent); color: var(--accent-ink); }
+.form { max-width: 420px; display: flex; flex-direction: column; gap: 14px; }
+.form label { display: flex; flex-direction: column; gap: 4px; }
+.primary { background: var(--accent); color: var(--accent-ink); border: 0; padding: 12px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+.empty { color: var(--muted); grid-column: 1 / -1; }
+#toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 80px); background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 24px; transition: transform .25s; }
+#toast.show { transform: translate(-50%, 0); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--ok); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+.auth { max-width: 420px; margin: 0 auto; padding: 32px 24px; }
+.auth h1 { text-align: center; margin-bottom: 20px; }
+.seg { display: flex; gap: 6px; }
+.err { color: var(--accent); min-height: 1.2em; margin: 0; }
+.single { max-width: 320px; margin: 0 auto; }
+.single .card { margin-bottom: 12px; }
+.btns { display: flex; gap: 10px; }
+.btns button { flex: 1; }
+.skip { border-color: var(--line); color: var(--muted); }
+.list { display: flex; flex-direction: column; gap: 10px; max-width: 520px; margin: 0 auto; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.chatHead { display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 0 auto 12px; }
+.chatHead .like { padding: 6px 14px; }
+.msgs { max-width: 520px; margin: 0 auto; height: 50vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.msg { max-width: 75%; padding: 8px 12px; border-radius: 14px; background: var(--bg); overflow-wrap: anywhere; }
+.msg.mine { align-self: flex-end; background: var(--accent); color: #fff; }
+.send { display: flex; gap: 8px; max-width: 520px; margin: 12px auto 0; }
+.send input { flex: 1; }
+.send .primary { padding: 0 18px; }

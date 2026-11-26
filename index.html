@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рядом — знакомства</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="auth" class="auth">
+    <h1>Рядом</h1>
+    <form id="authForm" class="form">
+      <div class="seg">
+        <button type="button" class="tab active" data-mode="login">Вход</button>
+        <button type="button" class="tab" data-mode="register">Регистрация</button>
+      </div>
+      <label>Имя <input name="name" required maxlength="30" autocomplete="username"></label>
+      <label>Пароль <input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+      <div id="regOnly" hidden class="form">
+        <label>Возраст <input name="age" type="number" min="18" max="99"></label>
+        <label>Город <input name="city" maxlength="40"></label>
+        <label>Пол <select name="gender"><option>Женщина</option><option>Мужчина</option></select></label>
+        <label>О себе <textarea name="bio" rows="3" maxlength="200"></textarea></label>
+      </div>
+      <p id="err" class="err" role="alert"></p>
+      <button type="submit" class="primary" id="submitBtn">Войти</button>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <header class="top">
+      <h1>Рядом</h1>
+      <nav>
+        <button class="tab active" data-view="feed">Анкеты</button>
+        <button class="tab" data-view="likes">Вас лайкнули <span id="likeCount">0</span></button>
+        <button class="tab" data-view="matches">Пары</button>
+        <button class="tab" id="logout">Выйти</button>
+      </nav>
+    </header>
+    <main>
+      <section id="feed" class="view"><div id="feedBox" class="single"></div></section>
+      <section id="likes" class="view" hidden><div id="likesBox" class="grid"></div></section>
+      <section id="matches" class="view" hidden><div id="matchBox" class="list"></div></section>
+      <section id="chat" class="view" hidden>
+        <div class="chatHead"><button id="back" class="like">Назад</button><strong id="chatName"></strong></div>
+        <div id="msgs" class="msgs"></div>
+        <form id="msgForm" class="send"><input id="msgText" maxlength="500" placeholder="Сообщение" required autocomplete="off"><button class="primary">Отправить</button></form>
+      </section>
+    </main>
+  </div>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
